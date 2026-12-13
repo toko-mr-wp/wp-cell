@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paket Data Internet - WP Cell</title>
+<style>
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:linear-gradient(135deg,#0f172a,#1e3a8a);min-height:100vh;margin:0;padding:15px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:780px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.25);margin:auto}
+  .head{background:linear-gradient(90deg,#1e40af,#2563eb);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{background:#fff;padding:6px 12px;border-radius:12px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px;padding:18px}
+  @media(min-width:680px){.grid{grid-template-columns:1.1fr .9fr;padding:24px}}
+  .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:15px}
+  label{display:block;font-weight:bold;margin-bottom:6px;font-size:13px;color:#0f172a}
+  input{width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff}
+  .badge{display:inline-block;margin:8px 0 12px;padding:4px 10px;border-radius:15px;font-size:12px;font-weight:bold;background:#e2e8f0;color:#475569}
+  .im3{background:#fef08a;color:#854d0e}.axis{background:#f3e8ff;color:#6b21a8}.tsel{background:#fee2e2;color:#991b1b}.byu{background:#e0f2fe;color:#075985}.tri{background:#fce7f3;color:#9d174d}
+  .card{border:2px solid #cbd5e1;border-radius:9px;padding:11px;margin-bottom:8px;cursor:pointer;background:#fff}
+  .card.active{border-color:#2563eb;background:#eff6ff}
+  .row{display:flex;justify-content:space-between;align-items:center}
+  .kode{background:#1e293b;color:#fff;padding:2px 6px;border-radius:4px;font-size:11px}
+  .harga{color:#16a34a;font-weight:bold;font-size:15px;margin-top:4px}
+  .dana{background:#e0f2fe;border:1.5px dashed #0284c7;padding:11px;border-radius:9px;margin:12px 0;font-size:13px}
+  .btn-copy{background:#0284c7;color:#fff;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;font-weight:bold}
+  .btn-wa{width:100%;background:#16a34a;color:#fff;border:none;padding:13px;font-size:15px;font-weight:bold;border-radius:9px;cursor:pointer}
+  .btn-wa:disabled{background:#94a3b8;cursor:not-allowed}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="brand">
+      <div class="logo">
+        <!-- Logo WP Biru-Silver Menyatu -->
+        <svg width="58" height="34" viewBox="0 0 120 70" fill="none">
+          <defs>
+            <linearGradient id="biruWP" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00b4ff"/>
+              <stop offset="55%" stop-color="#0055b8"/>
+              <stop offset="100%" stop-color="#002255"/>
+            </linearGradient>
+            <linearGradient id="silverWP" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="50%" stop-color="#cbd5e1"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+          </defs>
+          <path d="M12 46C6 54 18 64 56 54C26 59 14 52 17 45Z" fill="url(#biruWP)"/>
+          <path d="M55 14C92 4 114 18 108 38C104 49 92 55 78 58C92 52 100 44 102 34C104 20 86 11 55 14Z" fill="url(#silverWP)"/>
+          <path d="M10 15L22 15L29 38L37 21L45 21L52 38L60 15L72 15L58 50L47 50L41 35L34 50L23 50Z" fill="url(#biruWP)" stroke="#081a38" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M66 15L92 15C103 15 108 21 106 30C104 38 97 42 86 42L75 42L72 52L60 52ZM78 24L76 33L86 33C91 33 94 31 95 28C96 25 93 24 88 24Z" fill="url(#silverWP)" stroke="#081a38" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <span style="color:#0f172a;font-weight:900;font-size:17px">Cell</span>
+      </div>
+      <div>
+        <strong style="font-size:18px">Paket Data Internet</strong>
+        <div style="font-size:12px;color:#dbeafe">Cepat &bull; Otomatis &bull; Terpercaya</div>
+      </div>
+    </div>
+    <div style="background:rgba(255,255,255,.2);padding:4px 10px;border-radius:15px;font-size:12px">&#9679; Online</div>
+  </div>
+  <div class="grid">
+    <div class="box">
+      <label>1. Nomor HP Tujuan</label>
+      <input type="tel" id="hp" placeholder="Contoh: 0857 / 0838 / 0812 / 0851 / 0896" maxlength="14" oninput="cek()">
+      <div id="op" class="badge">Menunggu input nomor...</div>
+      <label>2. Pilih Paket Data</label>
+      <div id="list" style="color:#64748b;font-size:13px">Ketik 4 angka awal nomor HP untuk memunculkan paket.</div>
+    </div>
+    <div class="box">
+      <label>3. Total Harga</label>
+      <input type="text" id="tot" value="Rp. 0" readonly style="background:#e2e8f0;font-weight:bold;margin-bottom:10px">
+      <label>4. Nomor DANA Pengirim (Jika Beda)</label>
+      <input type="tel" id="dana" placeholder="Kosongkan jika sama dengan nomor tujuan" maxlength="14" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+      <div class="dana">
+        <strong style="color:#0369a1">1. Silahkan Pembayaran DANA:<br>(Wahyu Prianto)<br>2. kemudian konfimasi Order via WhatsApp</strong>
+        <div class="row" style="margin-top:6px;background:#fff;padding:7px 10px;border-radius:6px">
+          <strong style="font-size:16px;color:#0c4a6e">085269959611</strong>
+          <button type="button" class="btn-copy" onclick="navigator.clipboard.writeText('085269959611');alert('Nomor DANA disalin!')">Salin</button>
+        </div>
+      </div>
+      <button type="button" id="btn" class="btn-wa" disabled onclick="kirim()">Konfirmasi Order via WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var db = {
+  im3: [
+    {n:"Paket Data IM3 7 GB", k:"im3hhwy", q:"7 GB", m:"3 Hari", h:"Rp. 17.000"},
+    {n:"Paket Data IM3 3 GB", k:"im3h3", q:"3 GB", m:"3 Hari", h:"Rp. 12.000"}
+  ],
+  axis: [
+    {n:"Paket Data Exsis 5 GB", k:"exhhwy", q:"5 GB", m:"1 Hari", h:"Rp. 15.000"},
+    {n:"Paket Data Exsis 3 GB", k:"ex2h3", q:"3 GB", m:"3 Hari", h:"Rp. 10.000"}
+  ],
+  tsel: [{n:"Paket Data Telkomsel 7 GB", k:"im3hhwy", q:"7 GB", m:"3 Hari", h:"Rp. 12.000"}],
+  byu: [{n:"Paket Data by.U 7 GB", k:"im3hhwy", q:"7 GB", m:"3 Hari", h:"Rp. 12.000"}],
+  tri: [{n:"Paket Data Tri (3) 7 GB", k:"im3hhwy", q:"7 GB", m:"3 Hari", h:"Rp. 12.000"}]
+};
+var pil = null;
+
+function cek() {
+  var el = document.getElementById("hp"), num = el.value.replace(/[^0-9]/g, "");
+  el.value = num;
+  if (num.indexOf("62") === 0) num = "0" + num.slice(2);
+  var op = document.getElementById("op"), box = document.getElementById("list");
+  document.getElementById("tot").value = "Rp. 0";
+  document.getElementById("btn").disabled = true;
+  pil = null;
+  if (num.length < 4) { op.textContent = "Menunggu input nomor..."; op.className = "badge"; box.textContent = "Ketik 4 angka awal nomor HP untuk memunculkan paket."; return; }
+  var p4 = num.slice(0,4), p6 = num.slice(0,6);
+  if (["0814","0815","0816","0855","0856","0857","0858"].indexOf(p4) > -1) show("IM3", "im3", db.im3);
+  else if (["0831","0832","0833","0838"].indexOf(p4) > -1) show("Exsis (AXIS)", "axis", db.axis);
+  else if (["085154","085155","085156","085157","085158","085171","085172","085173","085174","085175","085179","085186","085187","085188","085189"].indexOf(p6) > -1) show("by.U", "byu", db.byu);
+  else if (["0811","0812","0813","0821","0822","0823","0851","0852","0853"].indexOf(p4) > -1) show("Telkomsel", "tsel", db.tsel);
+  else if (["0895","0896","0897","0898","0899"].indexOf(p4) > -1) show("Tri (3)", "tri", db.tri);
+  else { op.textContent = "Operator tidak dikenali"; op.className = "badge"; box.textContent = "Hanya mendukung IM3, Exsis, Telkomsel, by.U, & Tri."; }
+}
+
+function show(namaOp, cls, arr) {
+  var op = document.getElementById("op"), box = document.getElementById("list");
+  op.textContent = "Operator: " + namaOp; op.className = "badge " + cls;
+  box.innerHTML = "";
+  arr.forEach(function(item, idx) {
+    var d = document.createElement("div"); d.className = "card";
+    d.innerHTML = "<div class='row'><strong>" + item.n + "</strong><span class='kode'>" + item.k + "</span></div><div style='font-size:12px;color:#475569;margin-top:4px'>Kuota: " + item.q + " | Masa Aktif: " + item.m + "</div><div class='harga'>" + item.h + "</div>";
+    d.onclick = function() {
+      document.querySelectorAll(".card").forEach(function(c){ c.classList.remove("active"); });
+      d.classList.add("active");
+      document.getElementById("tot").value = item.h;
+      document.getElementById("btn").disabled = false;
+      pil = {op: namaOp, k: item.k, q: item.q, m: item.m, h: item.h};
+    };
+    box.appendChild(d);
+    if (idx === 0) d.click();
+  });
+}
+
+function kirim() {
+  var hp = document.getElementById("hp").value, dn = document.getElementById("dana").value;
+  if (hp.length < 10) return alert("Nomor HP minimal 10 angka!");
+  var msg = "Halo Admin WP Cell, order paket data:\n- Nomor: " + hp + "\n- Kartu: " + pil.op + 
+  "\n- Kode: " + pil.k + "\n- Paket: " + pil.q + " (" + pil.m + ")\n- Harga: " + pil.h + 
+  "\n- Dari DANA: " + (dn ? dn : hp + " (Sama)") 
+  + "\n- Transfer ke: DANA 085269959611"+
+    "- balasan admin: kami akan melakukan pengecekan DANA dan tunggu sebentar, Trimakasih";
+  var dom = ["api","whatsapp","com"].join(".");
+  window.location.assign("https://" + dom + "/send?phone=6285269959611&text=" + encodeURIComponent(msg));
+}
+</script>
+</body>
+</html>
