@@ -264,8 +264,8 @@ function cek() {
   var p4 = num.slice(0,4), p6 = num.slice(0,6);
   if (["0814","0815","0816","0855","0856","0857","0858"].indexOf(p4) > -1) show("IM3", "im3", db.im3);
   else if (["0831","0832","0833","0838"].indexOf(p4) > -1) show("Exsis (AXIS)", "axis", db.axis);
-  else if (["085154","085155","085156","085157","085158","085171","085172","085173","085174","085175","085179","085186","085187","085188","085189"].indexOf(p6) > -1) show("by.U", "byu", db.byu);
-  else if (["0811","0812","0813","0821","0822","0823","0851","0852","0853"].indexOf(p4) > -1) show("Telkomsel", "tsel", db.tsel);
+  else if (["0851"].indexOf(p4) > -1) show("by.U", "byu", db.byu);
+  else if ([,"0812","0813","0821","0822","0823",,"0852","0853"].indexOf(p4) > -1) show("Telkomsel", "tsel", db.tsel);
   else if (["0895","0896","0897","0898","0899"].indexOf(p4) > -1) show("Tri (3)", "tri", db.tri);
   else { op.textContent = "Operator tidak dikenali"; op.className = "badge"; box.textContent = "Hanya mendukung IM3, Exsis, Telkomsel, by.U, & Tri."; }
 }
