@@ -316,10 +316,14 @@ function show(namaOp, cls, arr) {
 function kirim() {
   var hp = document.getElementById("hp").value, dn = document.getElementById("dana").value;
   if (hp.length < 10) return alert("Nomor HP minimal 10 angka!");
-  var msg = "Halo Admin WP Cell, order paket data:\n- Nomor: " + hp + "\n- Kartu: " + pil.op + 
-  "- Kode:\n```" + pil.k + "```\n" + "\n- Paket: " + pil.q + " (" + pil.m + ")\n- Harga: " + pil.h + 
-  "\n- Dari DANA: " + (dn ? dn : hp + " (Sama)") 
-  + "\n- Transfer ke: DANA 085269959611"+
+  var msg = "Halo Admin WP Cell, order paket data:\n" +
+    "- Nomor: " + hp + "\n" +
+    "- Kartu: " + pil.op + "\n" +
+    "- Kode:\n```" + pil.k + "```\n" +
+    "- Paket: " + pil.q + " (" + pil.m + ")\n" +
+    "- Harga: " + pil.h + "\n" +
+    "- Dari DANA: " + (dn ? dn : hp + " (Sama)") + "\n" +
+    "- Transfer ke: DANA 085269959611";
     "- balasan admin: kami akan melakukan pengecekan DANA dan tunggu sebentar, Trimakasih";
   var dom = ["api","whatsapp","com"].join(".");
   window.location.assign("https://" + dom + "/send?phone=6285269959611&text=" + encodeURIComponent(msg));
